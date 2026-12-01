@@ -178,6 +178,16 @@ footer {
 
 <body>
 
+<audio id="bgMusic" loop>
+  <source src="leberch-piano-516448.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicBtn" onclick="toggleMusic()"
+style="position:fixed;top:15px;right:15px;z-index:99;
+margin:0;padding:12px 17px;border:1px solid #d8b66a;
+background:#17130c;color:#e7c779;">
+▶ Play Music
+</button>
 <section class="hero">
   <div class="small">A LITTLE SURPRISE FOR SOMEONE SPECIAL</div>
   <h1>Mann</h1>
@@ -295,6 +305,17 @@ function celebrate() {
     s.style.animationDuration = (2 + Math.random()*3) + 's';
     document.body.appendChild(s);
     setTimeout(() => s.remove(), 5000);
+  }
+}function toggleMusic() {
+  const music = document.getElementById("bgMusic");
+  const btn = document.getElementById("musicBtn");
+
+  if (music.paused) {
+    music.play();
+    btn.innerHTML = "Ⅱ Pause Music";
+  } else {
+    music.pause();
+    btn.innerHTML = "▶ Play Music";
   }
 }
 </script>
